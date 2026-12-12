@@ -1,11 +1,12 @@
 import os
+import sys
 from pathlib import Path
 from datetime import timedelta
 from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'unsafe-development-key-change-me')
-DEBUG = os.getenv('DEBUG', 'false').lower() == 'true'
+DEBUG = os.getenv('DEBUG', 'false').lower() == 'true' and not os.getenv('VERCEL')
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv(
@@ -15,11 +16,18 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
-vercel_url = os.getenv('VERCEL_URL')
-if vercel_url:
-    ALLOWED_HOSTS.append(vercel_url)
+for vercel_host_variable in (
+    'VERCEL_URL',
+    'VERCEL_BRANCH_URL',
+    'VERCEL_PROJECT_PRODUCTION_URL',
+):
+    vercel_host = os.getenv(vercel_host_variable)
+    if vercel_host:
+        ALLOWED_HOSTS.append(vercel_host.strip())
 
-print("Allowed Hosts:", ALLOWED_HOSTS)
+ALLOWED_HOSTS = list(dict.fromkeys(ALLOWED_HOSTS))
+
+print("Allowed Hosts:", ALLOWED_HOSTS, file=sys.stderr)
 
 INSTALLED_APPS = ['django.contrib.contenttypes','django.contrib.auth','django.contrib.sessions','django.contrib.messages','django.contrib.staticfiles','rest_framework','corsheaders','core']
 MIDDLEWARE = ['django.middleware.security.SecurityMiddleware','corsheaders.middleware.CorsMiddleware','django.contrib.sessions.middleware.SessionMiddleware','django.middleware.common.CommonMiddleware','django.middleware.csrf.CsrfViewMiddleware','django.contrib.auth.middleware.AuthenticationMiddleware','django.contrib.messages.middleware.MessageMiddleware']
