@@ -42,6 +42,7 @@ DATA_UPLOAD_MAX_MEMORY_SIZE=16*1024*1024
 SIMPLE_JWT = {'ACCESS_TOKEN_LIFETIME':timedelta(hours=1),'REFRESH_TOKEN_LIFETIME':timedelta(days=1),'AUTH_HEADER_TYPES':('Bearer',)}
 CORS_ALLOWED_ORIGINS = list(dict.fromkeys([
     'https://rainbowceramicdashboardui.vercel.app',
+    'https://rainbowceramic.dpdns.org',
     *[
         origin.strip()
         for origin in os.getenv('CORS_ALLOWED_ORIGINS', 'http://localhost:5173').split(',')
