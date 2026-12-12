@@ -11,6 +11,7 @@ ALLOWED_HOSTS = [
     for host in os.getenv(
         'ALLOWED_HOSTS',
         'localhost,127.0.0.1,rainbowceramicdashboardapi.vercel.app,rainbowceramicdashboardui.vercel.app',
+        'rainbowceramicdashboardapi-6zyslbjkk-ceramic-business.vercel.app',
     ).split(',')
     if host.strip()
 ]
