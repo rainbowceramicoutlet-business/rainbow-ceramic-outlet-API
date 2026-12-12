@@ -29,7 +29,14 @@ DATABASES = {'default': {'ENGINE':'django.db.backends.sqlite3','NAME': BASE_DIR 
 REST_FRAMEWORK = {'DEFAULT_AUTHENTICATION_CLASSES':['core.authentication.MongoJWTAuthentication'],'DEFAULT_PERMISSION_CLASSES':['rest_framework.permissions.IsAuthenticated'],'DEFAULT_RENDERER_CLASSES':['rest_framework.renderers.JSONRenderer']}
 DATA_UPLOAD_MAX_MEMORY_SIZE=16*1024*1024
 SIMPLE_JWT = {'ACCESS_TOKEN_LIFETIME':timedelta(hours=1),'REFRESH_TOKEN_LIFETIME':timedelta(days=1),'AUTH_HEADER_TYPES':('Bearer',)}
-CORS_ALLOWED_ORIGINS = [x.strip() for x in os.getenv('CORS_ALLOWED_ORIGINS','http://localhost:5173').split(',') if x.strip()]
+CORS_ALLOWED_ORIGINS = [
+    x.strip()
+    for x in os.getenv(
+        'CORS_ALLOWED_ORIGINS',
+        'http://localhost:5173,https://rainbowceramicdashboardui.vercel.app',
+    ).split(',')
+    if x.strip()
+]
 CORS_ALLOW_CREDENTIALS = True
 LANGUAGE_CODE='en-us'; TIME_ZONE='Asia/Kolkata'; USE_I18N=True; USE_TZ=True
 STATIC_URL='static/'
