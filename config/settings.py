@@ -11,10 +11,13 @@ ALLOWED_HOSTS = [
     for host in os.getenv(
         'ALLOWED_HOSTS',
         'localhost,127.0.0.1,rainbowceramicdashboardapi.vercel.app,rainbowceramicdashboardui.vercel.app',
-        'rainbowceramicdashboardapi-6zyslbjkk-ceramic-business.vercel.app',
     ).split(',')
     if host.strip()
 ]
+
+vercel_url = os.getenv('VERCEL_URL')
+if vercel_url:
+    ALLOWED_HOSTS.append(vercel_url)
 INSTALLED_APPS = ['django.contrib.contenttypes','django.contrib.auth','django.contrib.sessions','django.contrib.messages','django.contrib.staticfiles','rest_framework','corsheaders','core']
 MIDDLEWARE = ['django.middleware.security.SecurityMiddleware','corsheaders.middleware.CorsMiddleware','django.contrib.sessions.middleware.SessionMiddleware','django.middleware.common.CommonMiddleware','django.middleware.csrf.CsrfViewMiddleware','django.contrib.auth.middleware.AuthenticationMiddleware','django.contrib.messages.middleware.MessageMiddleware']
 ROOT_URLCONF = 'config.urls'
